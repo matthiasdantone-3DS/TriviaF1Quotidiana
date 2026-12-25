@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="Trivia F1 Quotidiana: sette domande sulla Formula 1, una regola diversa per domanda, le stesse per tutti fino a mezzanotte.">
+  <title>Trivia F1 Quotidiana</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e10600'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='36' font-weight='900' font-style='italic' text-anchor='middle' fill='%23fff'%3EF1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-flag" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <div class="brand-text">
+          <h1 class="brand-title">Trivia <span>F1</span></h1>
+          <p class="brand-sub">Quotidiana · 7 domande, 7 regole</p>
+        </div>
+      </div>
+      <div class="date-chip" id="dateChip" aria-label="Data di oggi">
+        <span class="date-dot" aria-hidden="true"></span>
+        <span id="dateText">Oggi</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="gameView" aria-label="Partita di oggi">
+        <div class="progress-head">
+          <span id="progressText">Domanda 1 di 7</span>
+          <span id="scoreText">Punti 0</span>
+        </div>
+        <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+
+        <article class="card" id="questionCard">
+          <div class="card-top">
+            <span class="rule-badge" id="ruleBadge"><span class="rule-icon" id="ruleIcon" aria-hidden="true"></span><span id="ruleName"></span></span>
+            <span class="cat-chip" id="catChip"></span>
+          </div>
+
+          <h2 class="question" id="questionText"></h2>
+          <p class="rule-hint" id="ruleHint"></p>
+
+          <div class="options" id="options" role="radiogroup" aria-labelledby="questionText"></div>
+
+          <div class="feedback" id="feedback" hidden aria-live="polite">
+            <div class="feedback-head">
+              <span class="feedback-pts" id="feedbackPts"></span>
+              <span class="feedback-title" id="feedbackTitle"></span>
+            </div>
+            <p class="feedback-text" id="feedbackText"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="confirmBtn" disabled>Conferma risposta</button>
+            <button type="button" class="btn btn-primary" id="nextBtn" hidden>Prossima domanda</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="resultView" aria-label="Risultato di oggi" hidden>
+        <article class="card result-card">
+          <p class="eyebrow">Risultato di oggi</p>
+          <h2 class="result-title" id="resultTitle"></h2>
+          <div class="score-ring" id="scoreRing">
+            <div class="score-ring-inner">
+              <strong id="resultScore">0</strong>
+              <span id="resultMax">/21</span>
+            </div>
+          </div>
+          <p class="result-sub" id="resultSub"></p>
+
+          <ol class="result-list" id="resultList"></ol>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary btn-share" id="shareBtn">
+              <span class="share-icon" aria-hidden="true">↗</span> Condividi risultato
+            </button>
+          </div>
+          <p class="tiny">Il testo condiviso mostra solo i punti per domanda, senza le risposte. Domani ci sono sette domande nuove.</p>
+        </article>
+      </section>
+
+      <details class="howto">
+        <summary>Come si gioca</summary>
+        <div class="howto-body">
+          <p>Ogni giorno trovi le stesse sette domande per tutti, fino a mezzanotte. Ogni domanda ha una regola diversa e vale al massimo 3 punti.</p>
+          <ul id="rulesList" class="rules-list"></ul>
+          <p class="tiny">Senza server, le risposte dei 1.000 giocatori per le regole “più rara” e “più comune” sono simulate con un sorteggio fisso uguale per tutti. La partita di oggi resta salvata solo su questo dispositivo.</p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="foot">
+      <span>Nessun account. Nessun dato inviato.</span>
+      <span>Forza Ferrari? Forza chi vuoi.</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:24px;color:#fff">Per giocare devi attivare JavaScript nel browser.</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
